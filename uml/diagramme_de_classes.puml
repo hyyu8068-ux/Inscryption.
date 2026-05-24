@@ -1,0 +1,143 @@
+@startuml
+
+abstract class Carte {
+    - nom : String
+    - pointsDeVie : int
+    + recevoirDégâts(dégâts : int) : void
+    + estMorte() : boolean
+    + getNom() : String
+    + getPointsDeVie() : int
+}
+
+class CarteAnimal {
+    - attaque : int
+    - gouttesDeSang : int
+    - os : int
+    - volant : boolean
+    + attaquer(cible : Carte) : int
+    + getAttaque() : int
+    + isVolant() : boolean
+    + getCoutSang() : int
+    + getCoutOs() : int
+}
+
+class CarteObstacle
+{
++ afficher () : void 
+}
+
+class FabriqueCartes {
+    + {static} créerChat() : CarteAnimal
+    + {static} créerGrizzly() : CarteAnimal
+    + {static} créerCoyote() : CarteAnimal
+    + {static} créerMoineau() : CarteAnimal
+    + {static} créerCorbeau() : CarteAnimal
+    + {static} créerÉcureuil() : CarteAnimal
+    + {static} créerHermine() : CarteAnimal
+    + {static} créerLouveteau() : CarteAnimal
+    + {static} créerLoup() : CarteAnimal
+    + {static} créerPunaise() : CarteAnimal
+    + {static} créerRocher() : CarteObstacle
+    + {static} créerSapin() : CarteObstacle
+    + {static} créerPiocheDepart() : List<CarteAnimal>
+}
+
+class Emplacement {
+    - carte : Carte
+    + estLibre() : boolean
+    + placerCarte(carte : Carte) : void
+    + retirerCarte() : void
+    + getCarte() : Carte
+}
+class Plateau {
+    - emplacements : Emplacement[][]
+    + getEmplacement(ligne : int, colonne : int) : Emplacement
+    + afficher() : void
+    + attaquerTout(balance : Balance) : void
+    + initialiser(obstacles : List<CarteObstacle>) : void
+    + setCarteAdversaire(colonne : int, carte : CarteAnimal) : void
+    + setApercu(colonne : int, carte : CarteAnimal) : void
+}
+
+class Pioche {
+    - cartes : List<CarteAnimal>
+    + piocher() : CarteAnimal
+    + ajouterCarte(carte : CarteAnimal) : void
+    + taille() : int
+    + estVide() : boolean
+}
+
+class Joueur {
+    - nom : String
+    - main : List<CarteAnimal>
+    - os : int
+    - aPioche : boolean
+    + piocher() : void
+    + jouerCarte(index : int, emplacement : Emplacement) : void
+    + sacrifier(cartes : List<CarteAnimal>) : void
+    + peutPoser(carte : CarteAnimal) : boolean
+    + initialiserMain() : void
+    + getMain() : List<CarteAnimal>
+    + getOs() : int
+    + ajouterOs(nb : int) : void
+}
+
+class Adversaire {
+    + choisirCartes(plateau : Plateau) : List<CarteAnimal>
+    + jouerTour(plateau : Plateau) : void
+    + annoncerProchainTour(plateau : Plateau) : void
+}
+
+class Balance {
+    - score : int
+    + mettreAJour(points : int) : void
+    + estTerminée() : boolean
+    + gagnant() : String
+    + getScore() : int
+    + afficher() : void
+    + reset() : void
+}
+
+class Partie {
+    - numero : int
+    - tourActuel : int
+    + jouer() : void
+    + jouerTour() : void
+    + estTerminée() : boolean
+    + gagnant() : String
+    + initialiser() : void
+    + afficherÉtat() : void
+}
+
+class Jeu {
+    - partiesGagnées : int
+    - partieActuelle : int
+    + jouer() : void
+    + proposerCarte() : void
+    + estGagne() : boolean
+    + afficherRésultat() : void
+}
+
+CarteAnimal --|> Carte
+CarteObstacle --|> Carte
+
+FabriqueCartes ..> CarteAnimal : crée
+FabriqueCartes ..> CarteObstacle : crée
+
+Plateau "1" *-- "12" Emplacement
+Partie "1" *-- "1" Plateau
+Partie "1" *-- "1" Balance
+Partie "1" *-- "1" Adversaire
+Jeu "1" *-- "3" Partie
+Jeu "1" *-- "1" Joueur
+Joueur "1" *-- "1" Pioche
+Adversaire "1" *-- "1" Pioche
+
+Partie "1" --> "1" Joueur
+Emplacement "1" --> "0..1" Carte
+Joueur "1" --> "*" CarteAnimal : main
+Pioche "1" o-- "*" CarteAnimal
+
+
+
+@enduml
