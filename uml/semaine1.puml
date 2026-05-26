@@ -12,7 +12,7 @@ package carte {
     - pointsDeVie : int
     + getNom() : String
     + getPointsDeVie() : int
-    + recevoirDegats(int) : void
+    + recevoirDégâts(int) : void
     + estVivante() : boolean
   }
 
@@ -21,6 +21,7 @@ package carte {
     - gouttesDeSang : int
     - os : int
     - volant : boolean
+    + attaquer(cible : Carte) : int
     + getAttaque() : int
     + getGouttesDeSang() : int
     + getOs() : int
@@ -31,19 +32,19 @@ package carte {
   }
 
   class CarteFactory {
-    + {static} creerChat() : CarteAnimal
-    + {static} creerGrizzly() : CarteAnimal
-    + {static} creerCoyote() : CarteAnimal
-    + {static} creerMoineau() : CarteAnimal
-    + {static} creerCorbeau() : CarteAnimal
-    + {static} creerEcureuil() : CarteAnimal
-    + {static} creerHermine() : CarteAnimal
-    + {static} creerLouveteau() : CarteAnimal
-    + {static} creerLoup() : CarteAnimal
-    + {static} creerPunaise() : CarteAnimal
-    + {static} creerRocher() : CarteObstacle
-    + {static} creerSapin() : CarteObstacle
-    + {static} creerPiocheDepart() : List<Carte>
+    + {static} créerChat() : CarteAnimal
+    + {static} créerGrizzly() : CarteAnimal
+    + {static} créerCoyote() : CarteAnimal
+    + {static} créerMoineau() : CarteAnimal
+    + {static} créerCorbeau() : CarteAnimal
+    + {static} créerÉcureuil() : CarteAnimal
+    + {static} créerHermine() : CarteAnimal
+    + {static} créerLouveteau() : CarteAnimal
+    + {static} créerLoup() : CarteAnimal
+    + {static} créerPunaise() : CarteAnimal
+    + {static} créerRocher() : CarteObstacle
+    + {static} créerSapin() : CarteObstacle
+    + {static} créerPiocheDepart() : List<Carte>
   }
 
   Carte <|-- CarteAnimal
@@ -61,6 +62,10 @@ package plateau {
     + getEmplacementJoueur(int) : Emplacement
     + getEmplacementAdversaire(int) : Emplacement
     + getEmplacementProchain(int) : Emplacement
+    + initialiser(obstacles : List<CarteObstacle>) : void
+    + attaquerTout(balance : Balance) : void
+    + setCarteAdversaire(colonne : int, carte : CarteAnimal) : void
+    + setApercu(colonne : int, carte : CarteAnimal) : void
   }
 
   class Emplacement {
@@ -88,9 +93,12 @@ package joueur {
   class Joueur {
     - nbOsDisponibles : int
     - aPioche : boolean
+    + initialiserMain() : void
     + piocher() : void
-    + jouerCarte(int, int, Plateau) : boolean
-    + jouerTour(Plateau, Balance) : void
+    + jouerCarte(indexCarte : int, colonne : int, plateau : Plateau) : boolean
+    + sacrifier(cartes : List<CarteAnimal>) : void
+    + peutPoser(carte : CarteAnimal) : boolean
+    + jouerTour(plateau : Plateau, balance : Balance) : void
     + getNbOs() : int
   }
 
@@ -125,9 +133,12 @@ package jeu {
   class Partie {
     - numero : int
     - tourNumero : int
+    + initialiser() : void
     + jouer() : boolean
     + jouerTour() : void
-    + estTerminee() : boolean
+    + estTerminée() : boolean
+    + gagnant() : String
+    + afficherÉtat() : void
   }
 
   class Jeu {
