@@ -1,0 +1,172 @@
+@startuml semaine1
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle Bold
+skinparam classBackgroundColor #F8F8F8
+skinparam classBorderColor #555555
+
+package carte {
+
+  abstract class Carte {
+    - nom : String
+    - pointsDeVie : int
+    + getNom() : String
+    + getPointsDeVie() : int
+    + recevoirDegats(int) : void
+    + estVivante() : boolean
+  }
+
+  class CarteAnimal {
+    - attaque : int
+    - gouttesDeSang : int
+    - os : int
+    - volant : boolean
+    + getAttaque() : int
+    + getGouttesDeSang() : int
+    + getOs() : int
+    + estVolant() : boolean
+  }
+
+  class CarteObstacle {
+  }
+
+  class CarteFactory {
+    + {static} creerChat() : CarteAnimal
+    + {static} creerGrizzly() : CarteAnimal
+    + {static} creerCoyote() : CarteAnimal
+    + {static} creerMoineau() : CarteAnimal
+    + {static} creerCorbeau() : CarteAnimal
+    + {static} creerEcureuil() : CarteAnimal
+    + {static} creerHermine() : CarteAnimal
+    + {static} creerLouveteau() : CarteAnimal
+    + {static} creerLoup() : CarteAnimal
+    + {static} creerPunaise() : CarteAnimal
+    + {static} creerRocher() : CarteObstacle
+    + {static} creerSapin() : CarteObstacle
+    + {static} creerPiocheDepart() : List<Carte>
+  }
+
+  Carte <|-- CarteAnimal
+  Carte <|-- CarteObstacle
+  CarteFactory ..> CarteAnimal : <<crée>>
+  CarteFactory ..> CarteObstacle : <<crée>>
+}
+
+package plateau {
+
+  class Plateau {
+    - ligneJoueur : Emplacement[4]
+    - ligneAdversaire : Emplacement[4]
+    - ligneProchain : Emplacement[4]
+    + getEmplacementJoueur(int) : Emplacement
+    + getEmplacementAdversaire(int) : Emplacement
+    + getEmplacementProchain(int) : Emplacement
+  }
+
+  class Emplacement {
+    - carte : Carte
+    + getCarte() : Carte
+    + setCarte(Carte) : void
+    + estLibre() : boolean
+    + retirerCarte() : void
+  }
+
+  class Balance {
+    - scoreJoueur : int
+    - scoreAdversaire : int
+    + ajouterPointsJoueur(int) : void
+    + ajouterPointsAdversaire(int) : void
+    + verifierVictoire() : boolean
+    + getVainqueur() : String
+  }
+
+  Plateau "1" *-- "12" Emplacement
+}
+
+package joueur {
+
+  class Joueur {
+    - nbOsDisponibles : int
+    - aPioche : boolean
+    + piocher() : void
+    + jouerCarte(int, int, Plateau) : boolean
+    + jouerTour(Plateau, Balance) : void
+    + getNbOs() : int
+  }
+
+  class Adversaire {
+    + preparerProchainTour(Plateau) : void
+    + jouerTour(Plateau, Balance) : void
+  }
+
+  class Main {
+    - cartes : List<Carte>
+    + ajouterCarte(Carte) : void
+    + retirerCarte(int) : Carte
+    + getCarte(int) : Carte
+    + getNbCartes() : int
+  }
+
+  class Pioche {
+    - cartes : List<Carte>
+    + piocher() : Carte
+    + ajouterCarte(Carte) : void
+    + getNbCartes() : int
+    + estVide() : boolean
+  }
+
+  Joueur "1" *-- "1" Main
+  Joueur "1" --> "1" Pioche
+  Adversaire "1" --> "1" Pioche
+}
+
+package jeu {
+
+  class Partie {
+    - numero : int
+    - tourNumero : int
+    + jouer() : boolean
+    + jouerTour() : void
+    + estTerminee() : boolean
+  }
+
+  class Jeu {
+    + jouer() : void
+    + proposerNouvelleCarteApresPartie2() : void
+    + estGagne() : boolean
+  }
+
+  Jeu "1" *-- "3" Partie
+  Jeu "1" *-- "1" joueur.Joueur
+}
+
+package affichage {
+
+  class Affichage {
+    + {static} afficherTour(Plateau, int, List<CarteAnimal>, int, boolean) : void
+    + {static} afficherPlateau(Plateau, int) : void
+    + {static} afficherMainEtPioche(List<CarteAnimal>, int) : void
+    + {static} afficherActions(boolean) : void
+    + {static} afficherResumeTour(List<String>) : void
+    + {static} afficherErreur(String) : void
+    + {static} afficherVictoire(boolean) : void
+    + {static} afficherTitre(String, int) : void
+  }
+}
+
+' Relations inter-packages
+plateau.Emplacement "1" o-- "0..1" carte.Carte
+joueur.Main "1" o-- "*" carte.Carte
+joueur.Pioche "1" o-- "*" carte.Carte
+
+jeu.Partie "1" *-- "1" plateau.Plateau
+jeu.Partie "1" *-- "1" plateau.Balance
+jeu.Partie "1" --> "1" joueur.Joueur
+jeu.Partie "1" *-- "1" joueur.Adversaire
+
+affichage.Affichage ..> plateau.Plateau : <<utilise>>
+affichage.Affichage ..> plateau.Balance : <<utilise>>
+affichage.Affichage ..> joueur.Main : <<utilise>>
+affichage.Affichage ..> carte.CarteAnimal : <<utilise>>
+
+@enduml
