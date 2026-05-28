@@ -51,7 +51,8 @@ public class FabriqueCartes {
         return new CarteObstacle("Sapin", 3);
     }
 
-    // 15 cartes : 10 écureuils, 2 louvetaux, 2 hermines, 1 chat
+
+    // On créer 15 carte ou il aura 10 écureuil, 2 louveteaux, 2 hermines et un chat
     public static List<CarteAnimal> créerPiocheDepart() {
         List<CarteAnimal> pioche = new ArrayList<>();
         for (int i = 0; i < 10; i++) {

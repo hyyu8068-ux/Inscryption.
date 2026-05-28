@@ -8,7 +8,7 @@ public class Affichage {
     private static final int LARGEUR_SCORE  = 9;
 
 
-    //  AFFICHAGE COMPLET D'UN TOUR
+    //  affichage d'un tour
 
 
     /**
@@ -26,7 +26,7 @@ public class Affichage {
     }
 
 
-    //  PLATEAU                                                            //
+    //  Le plateau
 
 
     public static void afficherPlateau(Plateau plateau, int score) {
@@ -86,7 +86,7 @@ public class Affichage {
     }
 
 
-    //  BLOCS DE CARTES                                                    //
+    //  Pile de cartes
 
 
     private static String[][] buildBlocs(Plateau plateau, String ligne, int n) {
@@ -148,7 +148,7 @@ public class Affichage {
     }
 
 
-    //  MAIN DU JOUEUR + PIOCHE                                            //
+    //  main du joueur+ la pioche qui la
 
 
     public static void afficherMainEtPioche(List<CarteAnimal> main, int nbCartespioche) {
@@ -204,7 +204,7 @@ public class Affichage {
     }
 
 
-    //  ACTIONS DISPONIBLES                                                //
+    //  actions qui sont disponible
 
 
     public static void afficherActions(boolean aPioche) {
@@ -218,7 +218,7 @@ public class Affichage {
     }
 
 
-    //  MESSAGES D'ATTAQUE                                                 //
+    //  message d'attaque
 
 
     public static void afficherMessageAttaque(String message) {
@@ -237,7 +237,7 @@ public class Affichage {
     }
 
 
-    //  MESSAGES D'ERREUR / INFO                                          //
+    //  messages d'erreurs
 
 
     public static void afficherErreur(String message) {
@@ -265,7 +265,7 @@ public class Affichage {
     }
 
 
-    //  UTILITAIRES PRIVÉS                                                 //
+    //  utilitaires privés
 
 
     private static Emplacement getEmplacement(Plateau plateau, String ligne, int i) {
