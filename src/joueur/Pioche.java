@@ -15,4 +15,17 @@ public class Pioche {
     public void ajouterCarte(Carte carte ){
         this.cartes.add(carte);
     }
+
+    public Carte piocher(){
+
+            if(this.cartes.isEmpty()){
+                return null;
+            }
+            return  this.cartes.remove(0);
+
+    }
+
+    public int getTaille(){
+        return this.cartes.size();
+    }
 }
