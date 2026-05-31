@@ -40,3 +40,53 @@ public class Joueur
             return nbCartesJoueurSurPlateau >= carte.getCoutSang();
         return os >= carte.getCoutOs();
     }
+
+    public void sacrifier(int indexPlateau, Plateau plateau)
+    {
+        plateau.getEmplacementJoueur(indexPlateau).retirerCarte();
+        os++;
+    }
+
+    public void jouerCarte(int indexMain, int indexPlateau, Plateau plateau)
+    {
+        CarteAnimal carte = main.remove(indexMain);
+        if (carte.getCoutOs() > 0)
+            os -= carte.getCoutOs();
+        plateau.getEmplacementJoueur(indexPlateau).setCarte(carte);
+    }
+
+    public void ajouterOs(int nb)
+    {
+        os += nb;
+    }
+
+    public void resetTour()
+    {
+        aPioche = false;
+    }
+
+    public List<CarteAnimal> getMain()
+    {
+        return main;
+    }
+
+    public int getOs()
+    {
+        return os;
+    }
+
+    public boolean aPioche()
+    {
+        return aPioche;
+    }
+
+    public int getNbCartesMain()
+    {
+        return main.size();
+    }
+
+    public Pioche getPioche()
+    {
+        return pioche;
+    }
+}

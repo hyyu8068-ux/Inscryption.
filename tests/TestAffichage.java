@@ -1,11 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Fichier de test VISUEL pour l'affichage.
- * Lance ce fichier et vérifie avec tes yeux que l'affichage est correct.
- * Chaque test affiche ce qu'il teste, puis le résultat attendu en commentaire.
- */
+
 public class TestAffichage {
 
     public static void main(String[] args) {
@@ -16,7 +12,7 @@ public class TestAffichage {
         testMessages();
     }
 
-    // ------------------------------------------------------------------ //
+
 
     static void testPlateauVide() {
         afficherTitreDuTest("TEST 1 : Plateau entièrement vide, score = 0");
@@ -33,24 +29,24 @@ public class TestAffichage {
         );
     }
 
-    // ------------------------------------------------------------------ //
+
 
     static void testPlateauAvecCartes() {
         afficherTitreDuTest("TEST 2 : Plateau avec des cartes");
 
         Plateau plateau = new Plateau();
 
-        // Prochain tour adversaire
+        // tour a l'adversaire
         plateau.getEmplacementProchain(0).setCarte(
             new CarteAnimal("Louveteau", 1, 1, 1, 0, false));
         plateau.getEmplacementProchain(2).setCarte(
             new CarteAnimal("Moineau", 1, 2, 1, 0, true));
 
-        // Adversaire
+        // l'adversaire
         plateau.getEmplacementAdversaire(3).setCarte(
             new CarteAnimal("Corbeau", 2, 3, 2, 0, true));
 
-        // Joueur
+        // joueur
         plateau.getEmplacementJoueur(1).setCarte(
             new CarteObstacle("Rocher", 5));
         plateau.getEmplacementJoueur(2).setCarte(
@@ -68,7 +64,7 @@ public class TestAffichage {
         );
     }
 
-    // ------------------------------------------------------------------ //
+
 
     static void testMainJoueur() {
         afficherTitreDuTest("TEST 3 : Main du joueur avec 4 cartes, 11 cartes en pioche");
@@ -101,7 +97,7 @@ public class TestAffichage {
         );
     }
 
-    // ------------------------------------------------------------------ //
+
 
     static void testActions() {
         afficherTitreDuTest("TEST 4a : Actions SANS avoir pioché (piocher doit apparaître)");
@@ -124,7 +120,6 @@ public class TestAffichage {
         );
     }
 
-    // ------------------------------------------------------------------ //
 
     static void testMessages() {
         afficherTitreDuTest("TEST 5 : Messages divers");
@@ -159,9 +154,7 @@ public class TestAffichage {
         );
     }
 
-    // ------------------------------------------------------------------ //
-    //  Utilitaires d'affichage du test                                    //
-    // ------------------------------------------------------------------ //
+
 
     static void afficherTitreDuTest(String titre) {
         System.out.println();
