@@ -86,7 +86,8 @@ public class Affichage {
     }
 
 
-    //  Pile de cartes
+    // Pile de carte
+
 
 
     private static String[][] buildBlocs(Plateau plateau, String ligne, int n) {
