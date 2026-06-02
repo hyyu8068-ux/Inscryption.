@@ -3,6 +3,8 @@ package plateau;
 import cartes.Carte;
 
 
+
+
 public class Emplacement {
     private Carte carte;
 
@@ -30,6 +32,9 @@ public class Emplacement {
     //enlever la carte de l emplacement
     public void retireCarte(){
         this.carte = null;
+
     }
+
+
 }
 

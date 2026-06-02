@@ -21,7 +21,7 @@ public class Pioche {
             if(this.cartes.isEmpty()){
                 return null;
             }
-            return  this.cartes.remove(0);
+            return  this.cartes.removeFirst();
 
     }
 
